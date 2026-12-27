@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>חמישה הרגלים לשינה טובה יותר · הדרכה חינמית · מור ששון</title>
+<meta name="description" content="הדרכה חינמית במייל: חמישה ימים, חמישה סרטונים קצרים, הרגל אחד בכל יום. מור ששון, רפואה סינית.">
+<meta name="robots" content="noindex"><!-- קישור ישיר בלבד בינתיים; להסיר בהשקה המלאה -->
+<link rel="icon" href="../assets/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sleep.css">
+<script src="a11y.js"></script>
+</head><body>
+<a class="skip" href="#main">דלג לתוכן</a>
+<header><nav class="nav" aria-label="ראשי">
+  <a class="brand" href="../" aria-label="מור ששון, רפואה סינית, לדף הבית"><img src="../assets/logo.png" alt="" width="40" height="40"><span><b>מור ששון</b><small>רפואה סינית</small></span></a>
+  <a class="back" href="#signup">להרשמה</a>
+</nav></header>
+
+<section class="hero">
+  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+  <span class="eyebrow">הדרכה חינמית במייל · 5 ימים</span>
+  <h1>חמישה הרגלים<br>לשינה טובה יותר</h1>
+  <p class="lead">סרטון קצר אחד ביום, והרגל אחד קטן שמתחילים עוד באותו ערב. בלי אפליקציות, בלי תוספים, ובלי לספור כבשים.</p>
+  <a class="pill big" href="#signup">אני רוצה את ההדרכה</a>
+</section>
+
+<main id="main">
+  <section class="card" id="signup">
+    <h2>הרשמה חינם</h2>
+    <p class="muted">ממלאים שם ומייל, ואתם ברשימה. ההדרכה יוצאת לדרך בתחילת ינואר, ישר לתיבת המייל.</p>
+    <form class="form-ph" name="sleep-course" method="POST" action="/sleep/thanks/" data-netlify="true" netlify-honeypot="website">
+      <input type="hidden" name="form-name" value="sleep-course">
+      <input type="hidden" name="consent-text" value="2026-12-27: אני מסכים/ה לקבל ממור ששון מיילים עם תוכן, טיפים ומבצעים (כולל דברי פרסומת). אפשר להסיר את עצמי בכל רגע.">
+      <p hidden><label>לא למלא: <input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <label>שם מלא <span class="req" aria-hidden="true">*</span><input type="text" name="name" autocomplete="name" placeholder="שם פרטי ושם משפחה" required maxlength="80"></label>
+      <label>מייל <span class="req" aria-hidden="true">*</span><input type="email" name="email" autocomplete="email" inputmode="email" dir="ltr" placeholder="name@example.com" required maxlength="120"></label>
+      <label class="consent"><input type="checkbox" name="marketing-consent" value="yes" required> <span>אני מסכים/ה לקבל ממור ששון מיילים עם תוכן, טיפים ומבצעים (כולל דברי פרסומת). אפשר להסיר את עצמי בכל רגע. <a href="privacy/">מדיניות הפרטיות</a> <span class="req" aria-hidden="true">*</span></span></label>
+      <button class="pill block" type="submit">אישור והרשמה</button>
+      <p class="req-note"><span aria-hidden="true">*</span> שדות חובה</p>
+    </form>
+  </section>
+
+  <section class="card about">
+    <img src="../assets/logo.png" alt="" class="about-ph"><!-- PLACEHOLDER: תמונה של מור -->
+    <div>
+      <h2>היי, אני מור</h2>
+      <p>מטפל ברפואה סינית: דיקור, צמחי מרפא ותזונה. הרבה מטופלים מגיעים אליי בגלל שינה, וההדרכה הזאת היא הצעדים הראשונים שאני ממליץ עליהם, לפני כל דבר אחר.</p>
+    </div>
+  </section>
+
+  <p class="center"><a class="pill big" href="#signup">אני בפנים</a></p>
+</main>
+
+<footer>
+  <img src="../assets/logo.png" alt="">
+  <b>מור ששון · רפואה סינית</b>
+  דרויאנוב 5, תל אביב · sasson987@gmail.com<br>
+  התוכן בהדרכה הוא מידע כללי ואינו מחליף ייעוץ רפואי.<br>
+  <a href="privacy/">מדיניות פרטיות</a>
+</footer>
+</body></html>
