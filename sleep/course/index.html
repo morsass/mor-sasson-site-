@@ -7,6 +7,7 @@
 <link rel="icon" href="../../assets/logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../sleep.css">
+<style>.lesson{scroll-margin-top:100px}</style>
 <script src="../a11y.js"></script>
 </head><body>
 <a class="skip" href="#videos">דלג לתוכן</a>
@@ -17,9 +18,9 @@
 
 <section class="hero small">
   <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
-  <span class="eyebrow">המאגר של ההדרכה</span>
+  <span class="eyebrow" id="hero-eyebrow">המאגר של ההדרכה</span>
   <h1>חמישה הרגלים לשינה טובה יותר</h1>
-  <p class="lead">כל הסרטונים במקום אחד. שמרו את העמוד, הוא נשאר פתוח גם אחרי שההדרכה נגמרת.</p>
+  <p class="lead" id="hero-lead">כל הסרטונים במקום אחד. שמרו את העמוד, הוא נשאר פתוח גם אחרי שההדרכה נגמרת.</p>
 </section>
 
 <main id="videos"></main>
@@ -65,7 +66,14 @@ var LESSONS = [
 ];
 (function () {
   var box = document.getElementById('videos');
-  LESSONS.forEach(function (l) {
+  // קישור של יום מסוים מהמייל (#day-N) מציג רק את הסרטון של אותו יום. בלי #day-N מוצגים כולם.
+  var m = location.hash.match(/^#day-([1-5])$/);
+  window.addEventListener('hashchange', function () { if (/^#day-[1-5]$/.test(location.hash)) location.reload(); });
+  if (m) {
+    document.getElementById('hero-eyebrow').textContent = 'יום ' + m[1] + ' מתוך 5';
+    document.getElementById('hero-lead').textContent = 'הסרטון של היום מחכה לכם כאן למטה.';
+  }
+  LESSONS.filter(function (l) { return !m || l.day === Number(m[1]); }).forEach(function (l) {
     var a = document.createElement('article');
     a.className = 'card lesson'; a.id = 'day-' + l.day;
     var v = l.embed
@@ -74,8 +82,6 @@ var LESSONS = [
     a.innerHTML = '<p class="meta">יום ' + l.day + ' מתוך 5</p><h2>' + l.title + '</h2>' + v + '<p class="habit"><b>ההרגל:</b> ' + l.habit + '</p>';
     box.appendChild(a);
   });
-  var m = location.hash.match(/^#day-(\d)$/);
-  if (m) { var t = document.getElementById('day-' + m[1]); if (t) t.scrollIntoView(); }
   // חלון הדרגתיות: נפתח למי שנכנס למאגר כולו. לא נפתח כשמגיעים מקישור של יום מסוים במייל (#day-N), ופעם אחת בכל ביקור.
   var dlg = document.getElementById('pace');
   function closePace(go) { dlg.close(); if (go) document.getElementById('day-1').scrollIntoView(); }
